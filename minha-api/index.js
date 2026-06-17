@@ -1,15 +1,17 @@
-const express = require("express");
+const express = require('express');
 const app = express();
-// Define a porta onde o servidor vai escutar
 const PORT = 3000;
-// Rota raiz: GET /
 
+const logger = require('./src/middlewares/logger');
+const validateProduto = require('./src/middlewares/validarProduto');
 const produtosRouter = require('./src/routes/produtos');
 
-app.use(express.json);
 
+app.use(express.json());
+// Registra o roteador com prefixo /produtos
+
+app.use(logger);
 app.use('/produtos', produtosRouter);
-
 app.listen(PORT, () => {
-  console.log(`Servidor rodando rodando em http://localhost:${PORT}`)
-})
+ console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
